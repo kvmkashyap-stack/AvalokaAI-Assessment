@@ -1,0 +1,156 @@
+{
+  "mission_id": "1b20b9ecf07b",
+  "kind": "train",
+  "goal": "Predict 'Churn'",
+  "data_source": "C:\\Users\\mahee\\.gemini\\antigravity\\scratch\\ecommerce_customer_churn.csv",
+  "output_dir": "avaloka-model",
+  "task": "binary_classification",
+  "workload": {
+    "lane": "online",
+    "n_rows": 1500,
+    "n_bytes": 136214,
+    "estimated": false,
+    "rationale": "1,500 rows / 0.1 MB fits the live full-analysis budget.",
+    "spoken": "This one's compact \u2014 1,500 rows. I'll analyse the whole thing live, right now, nothing held back.",
+    "recommend_batch": false
+  },
+  "verdict": "pass",
+  "max_safe_deployment_level": 4,
+  "economics": {
+    "mission_duration_seconds": 13.970265700001619,
+    "estimated_manual_effort_hours": 21.0,
+    "human_review_hours": 1.89,
+    "compute_cost_usd": 0.01,
+    "model_cost_usd": 0.0,
+    "mission_charge_usd": 0.0,
+    "total_mission_cost_usd": 0.01,
+    "human_review_cost_usd": 151.2,
+    "total_customer_cost_usd": 151.21,
+    "estimated_labor_value_usd": 1680.0,
+    "economic_multiplier": 11.1,
+    "loaded_hourly_rate_usd": 80.0,
+    "tier": "community"
+  },
+  "fireflies": [
+    {
+      "firefly": "data_scout",
+      "human_role": "Data analyst",
+      "output": "Profiled 20 columns x 1500 rows; quality score 100/100 with 0 issues flagged.",
+      "manual_minutes": 165,
+      "compute_cost_usd": 7.6e-05,
+      "model_cost_usd": 0.0,
+      "duration_seconds": 0.1264,
+      "notes": "",
+      "metadata": {
+        "quality_score": 100,
+        "n_issues": 0
+      }
+    },
+    {
+      "firefly": "sampling_specialist",
+      "human_role": "Data scientist",
+      "output": "Working sample: 1,500 rows (none). 1,500 rows fits the live full-analysis lane; the full dataset is used so no information is discarded.",
+      "manual_minutes": 30.0,
+      "compute_cost_usd": 0.0,
+      "model_cost_usd": 0.0,
+      "duration_seconds": 0.0004,
+      "notes": "",
+      "metadata": {
+        "sampled": false,
+        "strategy": "none"
+      }
+    },
+    {
+      "firefly": "data_engineer",
+      "human_role": "Data engineer",
+      "output": "Applied 0 documented transformations; wrote transformed_dataset.parquet (1500x20) + reproducible analysis.py / analysis.ipynb.",
+      "manual_minutes": 250,
+      "compute_cost_usd": 5.4e-05,
+      "model_cost_usd": 0.0,
+      "duration_seconds": 0.0897,
+      "notes": "",
+      "metadata": {
+        "n_transformations": 0
+      }
+    },
+    {
+      "firefly": "analysis_planner",
+      "human_role": "Senior data scientist",
+      "output": "Planned task='binary_classification' with 3 candidate(s); split='stratified_train_test'; 2 human approval gate(s).",
+      "manual_minutes": 60.0,
+      "compute_cost_usd": 6e-06,
+      "model_cost_usd": 0.0,
+      "duration_seconds": 0.0108,
+      "notes": "",
+      "metadata": {
+        "task": "binary_classification",
+        "n_candidates": 3
+      }
+    },
+    {
+      "firefly": "model_scientist",
+      "human_role": "ML scientist",
+      "output": "Trained 3 candidate(s); selected 'gradient_boosting' (roc_auc=0.7069).",
+      "manual_minutes": 450,
+      "compute_cost_usd": 0.008055,
+      "model_cost_usd": 0.0,
+      "duration_seconds": 13.4248,
+      "notes": "",
+      "metadata": {
+        "selected": "gradient_boosting",
+        "score": 0.7069,
+        "n_candidates": 3
+      }
+    },
+    {
+      "firefly": "validator",
+      "human_role": "Model-risk specialist",
+      "output": "Validation verdict='pass'; 6 checks; max safe deployment level 4.",
+      "manual_minutes": 140,
+      "compute_cost_usd": 2.4e-05,
+      "model_cost_usd": 0.0,
+      "duration_seconds": 0.0393,
+      "notes": "",
+      "metadata": {
+        "verdict": "pass",
+        "max_level": 4
+      }
+    },
+    {
+      "firefly": "finops",
+      "human_role": "Infrastructure engineer",
+      "output": "Cost-quality analysis across 3 candidate(s); recommended 'Maximum quality'.",
+      "manual_minutes": 45.0,
+      "compute_cost_usd": 2e-06,
+      "model_cost_usd": 0.0,
+      "duration_seconds": 0.0032,
+      "notes": "",
+      "metadata": {
+        "recommended": "Maximum quality"
+      }
+    },
+    {
+      "firefly": "reporter",
+      "human_role": "Analyst / consultant",
+      "output": "Wrote executive & technical reports, assumptions, lineage, environment lock and README.",
+      "manual_minutes": 120.0,
+      "compute_cost_usd": 0.000147,
+      "model_cost_usd": 0.0,
+      "duration_seconds": 0.2455,
+      "notes": "",
+      "metadata": {}
+    }
+  ],
+  "budget": {
+    "limit_usd": null,
+    "spent_usd": 0.0084
+  },
+  "model": {
+    "selected": "gradient_boosting",
+    "metric": "roc_auc",
+    "score": 0.7069108669108669,
+    "baseline_score": 0.5,
+    "baseline_strategy": "prior",
+    "beats_baseline": true
+  }
+}

@@ -1,0 +1,128 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Technical report — Predict &#39;Churn&#39;</title>
+<style>
+body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:0;color:#1b1f24;background:#f6f8fa}
+.wrap{max-width:960px;margin:0 auto;padding:32px}
+h1{font-size:28px;margin:0 0 4px} h2{font-size:20px;margin:28px 0 8px;border-bottom:1px solid #e1e4e8;padding-bottom:6px}
+.sub{color:#57606a;margin:0 0 20px}
+.card{background:#fff;border:1px solid #e1e4e8;border-radius:8px;padding:16px 20px;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:14px} th,td{text-align:left;padding:7px 10px;border-bottom:1px solid #eaecef}
+th{background:#f6f8fa} .kpi{display:inline-block;min-width:150px;margin:6px 18px 6px 0}
+.kpi .v{font-size:22px;font-weight:600} .kpi .l{color:#57606a;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.pass{color:#1a7f37;font-weight:600}.warn{color:#9a6700;font-weight:600}.fail{color:#cf222e;font-weight:600}
+.badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:12px;background:#ddf4ff;color:#0969da}
+.muted{color:#57606a;font-size:13px} code{background:#eff1f3;padding:1px 5px;border-radius:4px}
+</style></head><body><div class="wrap">
+<h1>Technical report</h1>
+<p class="sub">Predict &#39;Churn&#39; · mission <code>1b20b9ecf07b</code></p>
+
+<h2>Dataset</h2>
+<div class="card"><p><code>C:\Users\mahee\.gemini\antigravity\scratch\ecommerce_customer_churn.csv</code> — 1500 rows × 20 cols
+(csv). Quality score <strong>100/100</strong>.
+SHA-256 <span class="muted">fcc31b0bfa69f45d…</span></p></div>
+
+<h2>Schema &amp; distributions</h2>
+<div class="card"><table><tr><th>Column</th><th>Role</th><th>Dtype</th><th>Missing</th><th>Unique</th><th>Summary</th></tr>
+<tr><td>CustomerID</td><td>id</td><td>int64</td>
+<td>0.0%</td><td>1500</td>
+<td class="muted">top: 50001(1), 50002(1), 50003(1)</td></tr><tr><td>Churn</td><td>numeric</td><td>int64</td>
+<td>0.0%</td><td>2</td>
+<td class="muted">μ=0.349, σ=0.477,
+[0, 1], outliers=0
+</td></tr><tr><td>Tenure</td><td>numeric</td><td>int64</td>
+<td>0.0%</td><td>36</td>
+<td class="muted">μ=9.45, σ=8.38,
+[0, 35], outliers=50
+</td></tr><tr><td>PreferredLoginDevice</td><td>categorical</td><td>str</td>
+<td>0.0%</td><td>3</td>
+<td class="muted">top: Mobile Phone(817), Phone(385), Computer(298)</td></tr><tr><td>CityTier</td><td>numeric</td><td>int64</td>
+<td>0.0%</td><td>3</td>
+<td class="muted">μ=1.83, σ=0.876,
+[1, 3], outliers=0
+</td></tr><tr><td>WarehouseToHome</td><td>numeric</td><td>int64</td>
+<td>0.0%</td><td>32</td>
+<td class="muted">μ=20.3, σ=9.08,
+[5, 36], outliers=0
+</td></tr><tr><td>PreferredPaymentMode</td><td>categorical</td><td>str</td>
+<td>0.0%</td><td>5</td>
+<td class="muted">top: Debit Card(463), UPI(371), Credit Card(303)</td></tr><tr><td>Gender</td><td>categorical</td><td>str</td>
+<td>0.0%</td><td>2</td>
+<td class="muted">top: Male(767), Female(733)</td></tr><tr><td>HourSpendOnApp</td><td>numeric</td><td>int64</td>
+<td>0.0%</td><td>5</td>
+<td class="muted">μ=2.72, σ=1.04,
+[1, 5], outliers=102
+</td></tr><tr><td>NumberOfDeviceRegistered</td><td>numeric</td><td>int64</td>
+<td>0.0%</td><td>6</td>
+<td class="muted">μ=2.94, σ=1.2,
+[1, 6], outliers=0
+</td></tr><tr><td>PreferedOrderCat</td><td>categorical</td><td>str</td>
+<td>0.0%</td><td>5</td>
+<td class="muted">top: Laptop &amp; Accessory(518), Mobile Phone(477), Fashion(273)</td></tr><tr><td>SatisfactionScore</td><td>numeric</td><td>int64</td>
+<td>0.0%</td><td>5</td>
+<td class="muted">μ=3.06, σ=1.28,
+[1, 5], outliers=0
+</td></tr><tr><td>MaritalStatus</td><td>categorical</td><td>str</td>
+<td>0.0%</td><td>3</td>
+<td class="muted">top: Married(747), Single(525), Divorced(228)</td></tr><tr><td>NumberOfAddress</td><td>numeric</td><td>int64</td>
+<td>0.0%</td><td>10</td>
+<td class="muted">μ=5.51, σ=2.87,
+[1, 10], outliers=0
+</td></tr><tr><td>Complain</td><td>numeric</td><td>int64</td>
+<td>0.0%</td><td>2</td>
+<td class="muted">μ=0.247, σ=0.431,
+[0, 1], outliers=370
+</td></tr><tr><td>OrderAmountHikeFromlastYear</td><td>numeric</td><td>int64</td>
+<td>0.0%</td><td>16</td>
+<td class="muted">μ=18.6, σ=4.66,
+[11, 26], outliers=0
+</td></tr><tr><td>CouponUsed</td><td>numeric</td><td>int64</td>
+<td>0.0%</td><td>8</td>
+<td class="muted">μ=1.91, σ=1.72,
+[0, 10], outliers=43
+</td></tr><tr><td>OrderCount</td><td>numeric</td><td>int64</td>
+<td>0.0%</td><td>14</td>
+<td class="muted">μ=4.51, σ=2.32,
+[1, 15], outliers=21
+</td></tr><tr><td>DaySinceLastOrder</td><td>numeric</td><td>int64</td>
+<td>0.0%</td><td>29</td>
+<td class="muted">μ=14, σ=8.29,
+[0, 28], outliers=0
+</td></tr><tr><td>CashbackAmount</td><td>numeric</td><td>float64</td>
+<td>0.0%</td><td>1384</td>
+<td class="muted">μ=184, σ=34.7,
+[110, 285], outliers=4
+</td></tr></table></div>
+
+<h2>Strongest correlations</h2>
+<div class="card"><table><tr><th>A</th><th>B</th><th>|corr|</th></tr>
+<tr><td>CouponUsed</td><td>OrderCount</td><td>0.7039</td></tr><tr><td>SatisfactionScore</td><td>Complain</td><td>0.3335</td></tr><tr><td>Churn</td><td>Complain</td><td>0.2814</td></tr><tr><td>Churn</td><td>Tenure</td><td>0.2603</td></tr><tr><td>Churn</td><td>SatisfactionScore</td><td>0.18</td></tr><tr><td>Churn</td><td>WarehouseToHome</td><td>0.1185</td></tr><tr><td>CityTier</td><td>OrderCount</td><td>0.0719</td></tr><tr><td>Churn</td><td>DaySinceLastOrder</td><td>0.0626</td></tr><tr><td>NumberOfAddress</td><td>OrderAmountHikeFromlastYear</td><td>0.0545</td></tr><tr><td>HourSpendOnApp</td><td>NumberOfAddress</td><td>0.0544</td></tr><tr><td>NumberOfAddress</td><td>CouponUsed</td><td>0.0539</td></tr><tr><td>OrderCount</td><td>DaySinceLastOrder</td><td>0.0508</td></tr><tr><td>HourSpendOnApp</td><td>CashbackAmount</td><td>0.0502</td></tr><tr><td>Tenure</td><td>HourSpendOnApp</td><td>0.0494</td></tr><tr><td>Tenure</td><td>SatisfactionScore</td><td>0.049</td></tr></table></div>
+<h2>Data quality issues</h2>
+<div class="card"><p>No material quality issues detected.</p></div>
+
+<h2>Plan</h2>
+<div class="card"><p>Task: <strong>binary_classification</strong> — Target has exactly 2 classes.</p>
+<p>Split: <code>stratified_train_test</code> — Stratified split preserves class balance in train and test.</p>
+<p>Candidate algorithms: logistic_regression, random_forest, gradient_boosting</p>
+<p class="muted">Unconstrained budget; all candidate algorithms considered.</p>
+<p><strong>Hypotheses:</strong></p><ul><li>&#39;CouponUsed&#39; and &#39;OrderCount&#39; move together (|corr|=0.7039); consider redundancy or a shared driver.</li><li>Identify which features most influence &#39;Churn&#39; and quantify the effect.</li></ul></div>
+
+
+<h2>Model results</h2>
+<div class="card"><table><tr><th>Candidate</th><th>roc_auc</th><th>CV mean ± std</th><th>Train s</th><th>Latency ms</th></tr>
+<tr style="font-weight:600;background:#f0fff4">
+<td>gradient_boosting</td><td>0.7069</td>
+<td>0.758 ± 0.036</td>
+<td>0.69</td><td>73.43</td></tr><tr >
+<td>random_forest</td><td>0.6998</td>
+<td>0.766 ± 0.036</td>
+<td>0.84</td><td>691.64</td></tr><tr >
+<td>logistic_regression</td><td>0.6587</td>
+<td>0.751 ± 0.025</td>
+<td>0.12</td><td>49.78</td></tr></table><p>Selected: <strong>gradient_boosting</strong>.</p></div>
+<h2>Validation</h2>
+<div class="card"><p>Verdict <span class="pass">PASS</span>,
+max safe deployment level 4.</p>
+<table><tr><th>Check</th><th>Status</th><th>Detail</th></tr>
+<tr><td>data_sufficiency</td><td class="pass">pass</td><td class="muted">~50 rows/feature suggests &gt;= 950 rows for 19 features.</td></tr><tr><td>target_leakage</td><td class="pass">pass</td><td class="muted">No feature is near-perfectly predictive of the target.</td></tr><tr><td>split_validity</td><td class="pass">pass</td><td class="muted">Used &#39;stratified_train_test&#39; (1200 train / 300 test rows).</td></tr><tr><td>beats_baseline</td><td class="pass">pass</td><td class="muted">CV roc_auc 0.758 beats the prior baseline (0.500) by more than fold noise.</td></tr><tr><td>stability</td><td class="pass">pass</td><td class="muted">CV roc_auc = 0.758 +/- 0.036 (stable).</td></tr><tr><td>overfitting</td><td class="pass">pass</td><td class="muted">Holdout and CV scores are consistent.</td></tr></table></div>
+
+<p class="muted">Reproduce with <code>analysis.py</code> / <code>analysis.ipynb</code>; see <code>lineage.json</code> and <code>environment.lock</code>.</p>
+</div></body></html>

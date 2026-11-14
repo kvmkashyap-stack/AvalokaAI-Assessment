@@ -1,0 +1,131 @@
+{
+  "mission_id": "1b20b9ecf07b",
+  "kind": "train",
+  "started_at_epoch": 1794666153.9403112,
+  "source": {
+    "path": "C:\\Users\\mahee\\.gemini\\antigravity\\scratch\\ecommerce_customer_churn.csv",
+    "sha256": "fcc31b0bfa69f45ddd11aea1354a40c6d08ce92926c0f9241503883c422103f2",
+    "format": "csv"
+  },
+  "environment": {
+    "python": "3.12.0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "avaloka_mission_id": "1b20b9ecf07b"
+  },
+  "transformations": [],
+  "work_units": [
+    {
+      "firefly": "data_scout",
+      "human_role": "Data analyst",
+      "output": "Profiled 20 columns x 1500 rows; quality score 100/100 with 0 issues flagged.",
+      "manual_minutes": 165,
+      "compute_cost_usd": 7.6e-05,
+      "model_cost_usd": 0.0,
+      "duration_seconds": 0.1264,
+      "notes": "",
+      "metadata": {
+        "quality_score": 100,
+        "n_issues": 0
+      }
+    },
+    {
+      "firefly": "sampling_specialist",
+      "human_role": "Data scientist",
+      "output": "Working sample: 1,500 rows (none). 1,500 rows fits the live full-analysis lane; the full dataset is used so no information is discarded.",
+      "manual_minutes": 30.0,
+      "compute_cost_usd": 0.0,
+      "model_cost_usd": 0.0,
+      "duration_seconds": 0.0004,
+      "notes": "",
+      "metadata": {
+        "sampled": false,
+        "strategy": "none"
+      }
+    },
+    {
+      "firefly": "data_engineer",
+      "human_role": "Data engineer",
+      "output": "Applied 0 documented transformations; wrote transformed_dataset.parquet (1500x20) + reproducible analysis.py / analysis.ipynb.",
+      "manual_minutes": 250,
+      "compute_cost_usd": 5.4e-05,
+      "model_cost_usd": 0.0,
+      "duration_seconds": 0.0897,
+      "notes": "",
+      "metadata": {
+        "n_transformations": 0
+      }
+    },
+    {
+      "firefly": "analysis_planner",
+      "human_role": "Senior data scientist",
+      "output": "Planned task='binary_classification' with 3 candidate(s); split='stratified_train_test'; 2 human approval gate(s).",
+      "manual_minutes": 60.0,
+      "compute_cost_usd": 6e-06,
+      "model_cost_usd": 0.0,
+      "duration_seconds": 0.0108,
+      "notes": "",
+      "metadata": {
+        "task": "binary_classification",
+        "n_candidates": 3
+      }
+    },
+    {
+      "firefly": "model_scientist",
+      "human_role": "ML scientist",
+      "output": "Trained 3 candidate(s); selected 'gradient_boosting' (roc_auc=0.7069).",
+      "manual_minutes": 450,
+      "compute_cost_usd": 0.008055,
+      "model_cost_usd": 0.0,
+      "duration_seconds": 13.4248,
+      "notes": "",
+      "metadata": {
+        "selected": "gradient_boosting",
+        "score": 0.7069,
+        "n_candidates": 3
+      }
+    },
+    {
+      "firefly": "validator",
+      "human_role": "Model-risk specialist",
+      "output": "Validation verdict='pass'; 6 checks; max safe deployment level 4.",
+      "manual_minutes": 140,
+      "compute_cost_usd": 2.4e-05,
+      "model_cost_usd": 0.0,
+      "duration_seconds": 0.0393,
+      "notes": "",
+      "metadata": {
+        "verdict": "pass",
+        "max_level": 4
+      }
+    },
+    {
+      "firefly": "finops",
+      "human_role": "Infrastructure engineer",
+      "output": "Cost-quality analysis across 3 candidate(s); recommended 'Maximum quality'.",
+      "manual_minutes": 45.0,
+      "compute_cost_usd": 2e-06,
+      "model_cost_usd": 0.0,
+      "duration_seconds": 0.0032,
+      "notes": "",
+      "metadata": {
+        "recommended": "Maximum quality"
+      }
+    }
+  ],
+  "outputs": [
+    "analysis.ipynb",
+    "analysis.py",
+    "assumptions.yaml",
+    "cost_quality.json",
+    "data_quality.json",
+    "evaluation_report.html",
+    "executive_report.html",
+    "model_card.md",
+    "planner_graph.json",
+    "technical_report.html",
+    "transformed_dataset.parquet",
+    "validation_report.json",
+    "workload.json"
+  ]
+}

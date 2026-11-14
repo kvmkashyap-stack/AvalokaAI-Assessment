@@ -1,0 +1,700 @@
+{
+  "dataset": {
+    "source": "C:\\Users\\mahee\\.gemini\\antigravity\\scratch\\ecommerce_customer_churn.csv",
+    "format": "csv",
+    "sha256": "fcc31b0bfa69f45ddd11aea1354a40c6d08ce92926c0f9241503883c422103f2",
+    "n_rows": 1500,
+    "n_cols": 20,
+    "delimiter": ","
+  },
+  "columns": [
+    {
+      "name": "CustomerID",
+      "dtype": "int64",
+      "role": "id",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "n_unique": 1500,
+      "unique_pct": 1.0,
+      "top_values": [
+        {
+          "value": "50001",
+          "count": 1
+        },
+        {
+          "value": "50002",
+          "count": 1
+        },
+        {
+          "value": "50003",
+          "count": 1
+        },
+        {
+          "value": "50004",
+          "count": 1
+        },
+        {
+          "value": "50005",
+          "count": 1
+        },
+        {
+          "value": "50006",
+          "count": 1
+        },
+        {
+          "value": "50007",
+          "count": 1
+        },
+        {
+          "value": "50008",
+          "count": 1
+        },
+        {
+          "value": "50009",
+          "count": 1
+        },
+        {
+          "value": "50010",
+          "count": 1
+        }
+      ],
+      "sample_values": [
+        50001,
+        50002,
+        50003,
+        50004,
+        50005
+      ]
+    },
+    {
+      "name": "Churn",
+      "dtype": "int64",
+      "role": "numeric",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "n_unique": 2,
+      "unique_pct": 0.0013,
+      "stats": {
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.349333,
+        "median": 0.0,
+        "std": 0.476918,
+        "p25": 0.0,
+        "p75": 1.0,
+        "skew": 0.6327,
+        "n_outliers": 0
+      },
+      "sample_values": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Tenure",
+      "dtype": "int64",
+      "role": "numeric",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "n_unique": 36,
+      "unique_pct": 0.024,
+      "stats": {
+        "min": 0.0,
+        "max": 35.0,
+        "mean": 9.454,
+        "median": 7.0,
+        "std": 8.375599,
+        "p25": 3.0,
+        "p75": 14.0,
+        "skew": 1.0802,
+        "n_outliers": 50
+      },
+      "sample_values": [
+        0,
+        1,
+        15,
+        16,
+        20
+      ]
+    },
+    {
+      "name": "PreferredLoginDevice",
+      "dtype": "str",
+      "role": "categorical",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "n_unique": 3,
+      "unique_pct": 0.002,
+      "top_values": [
+        {
+          "value": "Mobile Phone",
+          "count": 817
+        },
+        {
+          "value": "Phone",
+          "count": 385
+        },
+        {
+          "value": "Computer",
+          "count": 298
+        }
+      ],
+      "sample_values": [
+        "Phone",
+        "Mobile Phone",
+        "Computer",
+        "Mobile Phone",
+        "Mobile Phone"
+      ]
+    },
+    {
+      "name": "CityTier",
+      "dtype": "int64",
+      "role": "numeric",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "n_unique": 3,
+      "unique_pct": 0.002,
+      "stats": {
+        "min": 1.0,
+        "max": 3.0,
+        "mean": 1.826,
+        "median": 2.0,
+        "std": 0.876491,
+        "p25": 1.0,
+        "p75": 3.0,
+        "skew": 0.3453,
+        "n_outliers": 0
+      },
+      "sample_values": [
+        2,
+        3,
+        1,
+        3,
+        1
+      ]
+    },
+    {
+      "name": "WarehouseToHome",
+      "dtype": "int64",
+      "role": "numeric",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "n_unique": 32,
+      "unique_pct": 0.0213,
+      "stats": {
+        "min": 5.0,
+        "max": 36.0,
+        "mean": 20.278667,
+        "median": 20.0,
+        "std": 9.075972,
+        "p25": 13.0,
+        "p75": 28.0,
+        "skew": 0.0514,
+        "n_outliers": 0
+      },
+      "sample_values": [
+        10,
+        21,
+        34,
+        25,
+        13
+      ]
+    },
+    {
+      "name": "PreferredPaymentMode",
+      "dtype": "str",
+      "role": "categorical",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "n_unique": 5,
+      "unique_pct": 0.0033,
+      "top_values": [
+        {
+          "value": "Debit Card",
+          "count": 463
+        },
+        {
+          "value": "UPI",
+          "count": 371
+        },
+        {
+          "value": "Credit Card",
+          "count": 303
+        },
+        {
+          "value": "Cash on Delivery",
+          "count": 222
+        },
+        {
+          "value": "E wallet",
+          "count": 141
+        }
+      ],
+      "sample_values": [
+        "Credit Card",
+        "Cash on Delivery",
+        "Credit Card",
+        "UPI",
+        "UPI"
+      ]
+    },
+    {
+      "name": "Gender",
+      "dtype": "str",
+      "role": "categorical",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "n_unique": 2,
+      "unique_pct": 0.0013,
+      "top_values": [
+        {
+          "value": "Male",
+          "count": 767
+        },
+        {
+          "value": "Female",
+          "count": 733
+        }
+      ],
+      "sample_values": [
+        "Female",
+        "Male",
+        "Male",
+        "Female",
+        "Female"
+      ]
+    },
+    {
+      "name": "HourSpendOnApp",
+      "dtype": "int64",
+      "role": "numeric",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "n_unique": 5,
+      "unique_pct": 0.0033,
+      "stats": {
+        "min": 1.0,
+        "max": 5.0,
+        "mean": 2.720667,
+        "median": 3.0,
+        "std": 1.044685,
+        "p25": 2.0,
+        "p75": 3.0,
+        "skew": 0.3906,
+        "n_outliers": 102
+      },
+      "sample_values": [
+        1,
+        3,
+        2,
+        2,
+        3
+      ]
+    },
+    {
+      "name": "NumberOfDeviceRegistered",
+      "dtype": "int64",
+      "role": "numeric",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "n_unique": 6,
+      "unique_pct": 0.004,
+      "stats": {
+        "min": 1.0,
+        "max": 6.0,
+        "mean": 2.944,
+        "median": 3.0,
+        "std": 1.19575,
+        "p25": 2.0,
+        "p75": 4.0,
+        "skew": 0.2533,
+        "n_outliers": 0
+      },
+      "sample_values": [
+        2,
+        5,
+        3,
+        5,
+        4
+      ]
+    },
+    {
+      "name": "PreferedOrderCat",
+      "dtype": "str",
+      "role": "categorical",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "n_unique": 5,
+      "unique_pct": 0.0033,
+      "top_values": [
+        {
+          "value": "Laptop & Accessory",
+          "count": 518
+        },
+        {
+          "value": "Mobile Phone",
+          "count": 477
+        },
+        {
+          "value": "Fashion",
+          "count": 273
+        },
+        {
+          "value": "Grocery",
+          "count": 159
+        },
+        {
+          "value": "Others",
+          "count": 73
+        }
+      ],
+      "sample_values": [
+        "Mobile Phone",
+        "Mobile Phone",
+        "Fashion",
+        "Grocery",
+        "Laptop & Accessory"
+      ]
+    },
+    {
+      "name": "SatisfactionScore",
+      "dtype": "int64",
+      "role": "numeric",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "n_unique": 5,
+      "unique_pct": 0.0033,
+      "stats": {
+        "min": 1.0,
+        "max": 5.0,
+        "mean": 3.062667,
+        "median": 3.0,
+        "std": 1.28108,
+        "p25": 2.0,
+        "p75": 4.0,
+        "skew": -0.1477,
+        "n_outliers": 0
+      },
+      "sample_values": [
+        1,
+        3,
+        4,
+        3,
+        2
+      ]
+    },
+    {
+      "name": "MaritalStatus",
+      "dtype": "str",
+      "role": "categorical",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "n_unique": 3,
+      "unique_pct": 0.002,
+      "top_values": [
+        {
+          "value": "Married",
+          "count": 747
+        },
+        {
+          "value": "Single",
+          "count": 525
+        },
+        {
+          "value": "Divorced",
+          "count": 228
+        }
+      ],
+      "sample_values": [
+        "Single",
+        "Married",
+        "Married",
+        "Married",
+        "Married"
+      ]
+    },
+    {
+      "name": "NumberOfAddress",
+      "dtype": "int64",
+      "role": "numeric",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "n_unique": 10,
+      "unique_pct": 0.0067,
+      "stats": {
+        "min": 1.0,
+        "max": 10.0,
+        "mean": 5.507333,
+        "median": 5.0,
+        "std": 2.870675,
+        "p25": 3.0,
+        "p75": 8.0,
+        "skew": 0.0098,
+        "n_outliers": 0
+      },
+      "sample_values": [
+        9,
+        10,
+        2,
+        7,
+        10
+      ]
+    },
+    {
+      "name": "Complain",
+      "dtype": "int64",
+      "role": "numeric",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "n_unique": 2,
+      "unique_pct": 0.0013,
+      "stats": {
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.246667,
+        "median": 0.0,
+        "std": 0.431215,
+        "p25": 0.0,
+        "p75": 0.0,
+        "skew": 1.1765,
+        "n_outliers": 370
+      },
+      "sample_values": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "OrderAmountHikeFromlastYear",
+      "dtype": "int64",
+      "role": "numeric",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "n_unique": 16,
+      "unique_pct": 0.0107,
+      "stats": {
+        "min": 11.0,
+        "max": 26.0,
+        "mean": 18.64,
+        "median": 19.0,
+        "std": 4.658562,
+        "p25": 15.0,
+        "p75": 23.0,
+        "skew": -0.0218,
+        "n_outliers": 0
+      },
+      "sample_values": [
+        25,
+        22,
+        16,
+        25,
+        23
+      ]
+    },
+    {
+      "name": "CouponUsed",
+      "dtype": "int64",
+      "role": "numeric",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "n_unique": 8,
+      "unique_pct": 0.0053,
+      "stats": {
+        "min": 0.0,
+        "max": 10.0,
+        "mean": 1.914,
+        "median": 2.0,
+        "std": 1.718305,
+        "p25": 1.0,
+        "p75": 3.0,
+        "skew": 1.5057,
+        "n_outliers": 43
+      },
+      "sample_values": [
+        2,
+        2,
+        2,
+        0,
+        2
+      ]
+    },
+    {
+      "name": "OrderCount",
+      "dtype": "int64",
+      "role": "numeric",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "n_unique": 14,
+      "unique_pct": 0.0093,
+      "stats": {
+        "min": 1.0,
+        "max": 15.0,
+        "mean": 4.511333,
+        "median": 4.0,
+        "std": 2.322097,
+        "p25": 3.0,
+        "p75": 6.0,
+        "skew": 0.6219,
+        "n_outliers": 21
+      },
+      "sample_values": [
+        2,
+        7,
+        3,
+        1,
+        5
+      ]
+    },
+    {
+      "name": "DaySinceLastOrder",
+      "dtype": "int64",
+      "role": "numeric",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "n_unique": 29,
+      "unique_pct": 0.0193,
+      "stats": {
+        "min": 0.0,
+        "max": 28.0,
+        "mean": 13.992,
+        "median": 14.0,
+        "std": 8.292192,
+        "p25": 7.0,
+        "p75": 21.0,
+        "skew": 0.0336,
+        "n_outliers": 0
+      },
+      "sample_values": [
+        24,
+        2,
+        5,
+        7,
+        16
+      ]
+    },
+    {
+      "name": "CashbackAmount",
+      "dtype": "float64",
+      "role": "numeric",
+      "missing": 0,
+      "missing_pct": 0.0,
+      "n_unique": 1384,
+      "unique_pct": 0.9227,
+      "stats": {
+        "min": 110.0,
+        "max": 284.92,
+        "mean": 184.17606,
+        "median": 185.86,
+        "std": 34.718928,
+        "p25": 159.54749999999999,
+        "p75": 207.9325,
+        "skew": -0.0281,
+        "n_outliers": 4
+      },
+      "sample_values": [
+        203.61,
+        134.13,
+        158.01,
+        191.52,
+        184.61
+      ]
+    }
+  ],
+  "quality": {
+    "score": 100,
+    "n_rows": 1500,
+    "n_cols": 20,
+    "duplicate_rows": 0,
+    "constant_columns": [],
+    "high_missing_columns": [],
+    "high_cardinality_columns": [],
+    "id_columns": [
+      "CustomerID"
+    ],
+    "issues": []
+  },
+  "correlations": [
+    {
+      "a": "CouponUsed",
+      "b": "OrderCount",
+      "corr": 0.7039
+    },
+    {
+      "a": "SatisfactionScore",
+      "b": "Complain",
+      "corr": 0.3335
+    },
+    {
+      "a": "Churn",
+      "b": "Complain",
+      "corr": 0.2814
+    },
+    {
+      "a": "Churn",
+      "b": "Tenure",
+      "corr": 0.2603
+    },
+    {
+      "a": "Churn",
+      "b": "SatisfactionScore",
+      "corr": 0.18
+    },
+    {
+      "a": "Churn",
+      "b": "WarehouseToHome",
+      "corr": 0.1185
+    },
+    {
+      "a": "CityTier",
+      "b": "OrderCount",
+      "corr": 0.0719
+    },
+    {
+      "a": "Churn",
+      "b": "DaySinceLastOrder",
+      "corr": 0.0626
+    },
+    {
+      "a": "NumberOfAddress",
+      "b": "OrderAmountHikeFromlastYear",
+      "corr": 0.0545
+    },
+    {
+      "a": "HourSpendOnApp",
+      "b": "NumberOfAddress",
+      "corr": 0.0544
+    },
+    {
+      "a": "NumberOfAddress",
+      "b": "CouponUsed",
+      "corr": 0.0539
+    },
+    {
+      "a": "OrderCount",
+      "b": "DaySinceLastOrder",
+      "corr": 0.0508
+    },
+    {
+      "a": "HourSpendOnApp",
+      "b": "CashbackAmount",
+      "corr": 0.0502
+    },
+    {
+      "a": "Tenure",
+      "b": "HourSpendOnApp",
+      "corr": 0.0494
+    },
+    {
+      "a": "Tenure",
+      "b": "SatisfactionScore",
+      "corr": 0.049
+    }
+  ]
+}

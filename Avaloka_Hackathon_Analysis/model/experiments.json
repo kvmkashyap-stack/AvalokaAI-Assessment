@@ -1,0 +1,83 @@
+{
+  "task": "binary_classification",
+  "metric": "roc_auc",
+  "baseline_score": 0.5,
+  "baseline_strategy": "prior",
+  "beats_baseline": true,
+  "n_train": 1200,
+  "n_test": 300,
+  "holdout_test_size": 0.2,
+  "feature_columns": [
+    "Tenure",
+    "PreferredLoginDevice",
+    "CityTier",
+    "WarehouseToHome",
+    "PreferredPaymentMode",
+    "Gender",
+    "HourSpendOnApp",
+    "NumberOfDeviceRegistered",
+    "PreferedOrderCat",
+    "SatisfactionScore",
+    "MaritalStatus",
+    "NumberOfAddress",
+    "Complain",
+    "OrderAmountHikeFromlastYear",
+    "CouponUsed",
+    "OrderCount",
+    "DaySinceLastOrder",
+    "CashbackAmount"
+  ],
+  "candidates": [
+    {
+      "name": "gradient_boosting",
+      "algorithm": "gradient_boosting",
+      "primary_metric": "roc_auc",
+      "primary_score": 0.7069108669108669,
+      "metrics": {
+        "accuracy": 0.7,
+        "f1": 0.4943820224719101,
+        "roc_auc": 0.7069108669108669
+      },
+      "cv_mean": 0.7575963802481338,
+      "cv_std": 0.03622087815285093,
+      "train_seconds": 0.6946162000094773,
+      "inference_ms_per_1k": 73.43
+    },
+    {
+      "name": "random_forest",
+      "algorithm": "random_forest",
+      "primary_metric": "roc_auc",
+      "primary_score": 0.6998290598290597,
+      "metrics": {
+        "accuracy": 0.71,
+        "f1": 0.48520710059171596,
+        "roc_auc": 0.6998290598290597
+      },
+      "cv_mean": 0.7664027865504153,
+      "cv_std": 0.03591913814012269,
+      "train_seconds": 0.8387273999978788,
+      "inference_ms_per_1k": 691.645
+    },
+    {
+      "name": "logistic_regression",
+      "algorithm": "logistic_regression",
+      "primary_metric": "roc_auc",
+      "primary_score": 0.6587057387057386,
+      "metrics": {
+        "accuracy": 0.6666666666666666,
+        "f1": 0.43820224719101125,
+        "roc_auc": 0.6587057387057386
+      },
+      "cv_mean": 0.7508603966272219,
+      "cv_std": 0.024635934698083492,
+      "train_seconds": 0.11734149999392685,
+      "inference_ms_per_1k": 49.778
+    }
+  ],
+  "selected": "gradient_boosting",
+  "selected_metrics": {
+    "accuracy": 0.7,
+    "f1": 0.4943820224719101,
+    "roc_auc": 0.7069108669108669
+  }
+}
